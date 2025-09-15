@@ -4,11 +4,11 @@
 #include <DHT_U.h>
 #include <LiquidCrystal_I2C.h>
 
-#define DHTPIN 2       // DHT11 connected to digital pin 7
+#define DHTPIN 2       // DHT11 connected to digital pin 2
 #define DHTTYPE DHT11  // DHT11 Sensor
 
-#define RELAY 7        // Relay pin
-#define SOIL_PIN 3     // Soil sensor pin (digital)
+#define RELAY 7        // Relay pin 7
+#define SOIL_PIN 3     // Soil sensor pin (digital) 3
 
 DHT dht(DHTPIN, DHTTYPE);
 LiquidCrystal_I2C lcd(0x27, 16, 2);  // I2C address 0x27, 16x2 LCD
@@ -28,9 +28,9 @@ void setup()
   lcd.setCursor(0, 0);
   lcd.print("Agro Care By,");
   lcd.setCursor(0, 1);
-  lcd.print("_Brainless_");
-  delay(2000);
-  lcd.clear();
+  lcd.print("_Brainless_");      //our team name
+  delay(2000);                  //wait for 2seconds
+  lcd.clear();                  // lcd will clear.
   
 }
 
@@ -72,4 +72,5 @@ void loop()
   delay(200); // Small delay to reduce bouncing
 
 }
+
 //End of main code
