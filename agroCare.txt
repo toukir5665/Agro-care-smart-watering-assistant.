@@ -1,0 +1,75 @@
+//Main code
+#include <DHT.h>
+#include <Wire.h>
+#include <DHT_U.h>
+#include <LiquidCrystal_I2C.h>
+
+#define DHTPIN 2       // DHT11 connected to digital pin 7
+#define DHTTYPE DHT11  // DHT11 Sensor
+
+#define RELAY 7        // Relay pin
+#define SOIL_PIN 3     // Soil sensor pin (digital)
+
+DHT dht(DHTPIN, DHTTYPE);
+LiquidCrystal_I2C lcd(0x27, 16, 2);  // I2C address 0x27, 16x2 LCD
+
+int water;
+
+void setup() 
+{
+  //pinMode(13, OUTPUT);
+  pinMode(7, OUTPUT);
+  pinMode(3, INPUT);
+
+  dht.begin();
+  lcd.init();
+  lcd.backlight();
+
+  lcd.setCursor(0, 0);
+  lcd.print("Agro Care By,");
+  lcd.setCursor(0, 1);
+  lcd.print("_Brainless_");
+  delay(2000);
+  lcd.clear();
+  
+}
+
+void loop() 
+{
+ // Soil Moisture Reading
+  water = digitalRead(3);
+
+  // DHT11 Readings
+  float temp = dht.readTemperature();
+  float hum = dht.readHumidity();
+
+  // Relay Control
+  if (water == HIGH) {
+    digitalWrite(7, LOW);  // Stop pump
+  } else {
+    digitalWrite(7, HIGH); // Start pump
+  }
+
+  // LCD Display
+  lcd.setCursor(0, 0);
+  if (water == HIGH) {
+    lcd.print("Soil: Dry :( ");
+  } 
+  else if(water == LOW) {
+    lcd.print("Soil: Wet :) ");
+  }
+  else {
+    lcd.print("No Reading.");
+  }
+
+  lcd.setCursor(0, 1);
+  lcd.print("T:");
+  lcd.print(temp);
+  lcd.print("C H:");
+  lcd.print(hum);
+  lcd.print("%");
+  
+  delay(200); // Small delay to reduce bouncing
+
+}
+//End of main code
